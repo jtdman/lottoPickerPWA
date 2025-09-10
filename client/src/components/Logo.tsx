@@ -7,173 +7,143 @@ interface LogoProps {
   mobile?: boolean;
 }
 
-export const Logo: React.FC<LogoProps> = ({ width = 260, height = 52, mobile = false }) => {
-  const viewBox = mobile ? "0 0 200 40" : "0 0 260 52";
-  const fontSize = mobile ? 18 : 20;
-  const subFontSize = mobile ? 10 : 11;
-  
+export const Logo: React.FC<LogoProps> = ({ width, height, mobile = false }) => {
   return (
-    <Box sx={{ display: 'inline-block' }}>
-      <svg 
-        width={width} 
-        height={height} 
-        viewBox={viewBox} 
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          {/* Gradient for main text */}
-          <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1976d2" />
-            <stop offset="50%" stopColor="#42a5f5" />
-            <stop offset="100%" stopColor="#1565c0" />
-          </linearGradient>
-          
-          {/* Shadow gradient */}
-          <linearGradient id="shadowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#333" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#666" stopOpacity="0.3" />
-          </linearGradient>
-          
-          {/* Subtle accent gradient */}
-          <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ff6b35" />
-            <stop offset="100%" stopColor="#f7931e" />
-          </linearGradient>
-        </defs>
+    <Box sx={{ 
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 1.5,
+      padding: '10px',
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      borderRadius: '12px',
+      transition: 'transform 0.3s ease',
+      width: width || 'auto',
+      height: height || 'auto',
+      '&:hover': {
+        transform: 'translateY(-2px)'
+      }
+    }}>
+      {/* Logo Icon with Multi-balls */}
+      <Box sx={{ 
+        width: '45px',
+        height: '45px',
+        position: 'relative'
+      }}>
+        {/* Ball 1 - Red */}
+        <Box sx={{
+          position: 'absolute',
+          width: '28px',
+          height: '28px',
+          borderRadius: '50%',
+          background: 'linear-gradient(145deg, #ff6b6b, #ff5252)',
+          boxShadow: '0 3px 10px rgba(0,0,0,0.2)',
+          top: 0,
+          left: 0,
+          zIndex: 3,
+          animation: 'float1 4s ease-in-out infinite',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: '20%',
+            left: '25%',
+            width: '30%',
+            height: '30%',
+            background: 'rgba(255,255,255,0.7)',
+            borderRadius: '50%',
+            filter: 'blur(3px)'
+          },
+          '@keyframes float1': {
+            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+            '50%': { transform: 'translateY(-3px) rotate(5deg)' }
+          }
+        }} />
         
-        {/* Drop shadow layer */}
-        <g transform="translate(2, 2)">
-          <text 
-            x="0" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="url(#shadowGradient)"
-          >
-            Better
-          </text>
-          <text 
-            x="70" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="url(#shadowGradient)"
-          >
-            Lotto
-          </text>
-          <text 
-            x="120" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="url(#shadowGradient)"
-          >
-            Pick
-          </text>
-          <text 
-            x="20" 
-            y="38" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={subFontSize} 
-            fill="url(#shadowGradient)"
-          >
-            Cryptographically Secure Random Numbers
-          </text>
-        </g>
+        {/* Ball 2 - Teal */}
+        <Box sx={{
+          position: 'absolute',
+          width: '28px',
+          height: '28px',
+          borderRadius: '50%',
+          background: 'linear-gradient(145deg, #4ecdc4, #44a3aa)',
+          boxShadow: '0 3px 10px rgba(0,0,0,0.2)',
+          top: '8px',
+          right: 0,
+          zIndex: 2,
+          animation: 'float2 4s ease-in-out infinite 0.5s',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: '20%',
+            left: '25%',
+            width: '30%',
+            height: '30%',
+            background: 'rgba(255,255,255,0.7)',
+            borderRadius: '50%',
+            filter: 'blur(3px)'
+          },
+          '@keyframes float2': {
+            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+            '50%': { transform: 'translateY(-2px) rotate(-5deg)' }
+          }
+        }} />
         
-        {/* Main text layer */}
-        <g>
-          <text 
-            x="0" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="url(#mainGradient)"
-            stroke="#1565c0" 
-            strokeWidth="0.5"
-          >
-            Better
-          </text>
-          <text 
-            x="70" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="url(#accentGradient)"
-            stroke="#f7931e" 
-            strokeWidth="0.5"
-          >
-            Lotto
-          </text>
-          <text 
-            x="120" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="url(#mainGradient)"
-            stroke="#1565c0" 
-            strokeWidth="0.5"
-          >
-            Pick
-          </text>
-          <text 
-            x="20" 
-            y="38" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={subFontSize} 
-            fill="#666"
-          >
-            Cryptographically Secure Random Numbers
-          </text>
-        </g>
-        
-        {/* Highlight layer for 3D effect */}
-        <g transform="translate(-1, -1)" opacity="0.3">
-          <text 
-            x="0" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="#ffffff"
-          >
-            Better
-          </text>
-          <text 
-            x="70" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="#ffffff"
-          >
-            Lotto
-          </text>
-          <text 
-            x="120" 
-            y="24" 
-            fontFamily="Arial, sans-serif" 
-            fontSize={fontSize} 
-            fontWeight="bold" 
-            fill="#ffffff"
-          >
-            Pick
-          </text>
-        </g>
-        
-        {/* Optional subtle geometric accent */}
-        <g opacity="0.1">
-          <rect x="165" y="8" width="2" height="16" fill="url(#accentGradient)" rx="1" />
-          <rect x="170" y="12" width="2" height="8" fill="url(#mainGradient)" rx="1" />
-          <rect x="175" y="10" width="2" height="12" fill="url(#accentGradient)" rx="1" />
-        </g>
-      </svg>
+        {/* Ball 3 - Yellow */}
+        <Box sx={{
+          position: 'absolute',
+          width: '28px',
+          height: '28px',
+          borderRadius: '50%',
+          background: 'linear-gradient(145deg, #ffe66d, #ffd93d)',
+          boxShadow: '0 3px 10px rgba(0,0,0,0.2)',
+          bottom: 0,
+          left: '8px',
+          zIndex: 1,
+          animation: 'float3 4s ease-in-out infinite 1s',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: '20%',
+            left: '25%',
+            width: '30%',
+            height: '30%',
+            background: 'rgba(255,255,255,0.7)',
+            borderRadius: '50%',
+            filter: 'blur(3px)'
+          },
+          '@keyframes float3': {
+            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+            '50%': { transform: 'translateY(-2px) rotate(3deg)' }
+          }
+        }} />
+      </Box>
+      
+      {/* Logo Text */}
+      <Box sx={{ 
+        display: 'flex', 
+        flexDirection: 'column',
+        gap: '2px'
+      }}>
+        <Box sx={{
+          fontSize: mobile ? '18px' : '24px',
+          fontWeight: 700,
+          color: 'white',
+          letterSpacing: '-0.5px',
+          fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }}>
+          Better Lotto Pick
+        </Box>
+        {!mobile && (
+          <Box sx={{
+            fontSize: '11px',
+            color: 'rgba(255,255,255,0.9)',
+            textTransform: 'uppercase',
+            letterSpacing: '1.5px',
+            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          }}>
+            Your Lucky Numbers
+          </Box>
+        )}
+      </Box>
     </Box>
   );
 };

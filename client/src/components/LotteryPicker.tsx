@@ -25,7 +25,7 @@ import { AboutModal } from './AboutModal'
 import { ContactModal } from './ContactModal'
 import { AdBanner } from './AdBanner'
 import { Logo } from './Logo'
-import { JackpotDisplay } from './JackpotDisplay'
+import { LotteryTicker } from './LotteryTicker'
 
 export const LotteryPicker: React.FC = () => {
   const [selectedGame, setSelectedGame] = useState<string>('')
@@ -125,19 +125,16 @@ export const LotteryPicker: React.FC = () => {
     <>
       <AppBar
         position='fixed'
-        sx={{ bgcolor: '#f0f0f0', color: '#000', top: 0, zIndex: 1100 }}
+        sx={{ 
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          color: '#ffffff', 
+          top: 0, 
+          zIndex: 1100 
+        }}
       >
         <Toolbar sx={{ minHeight: { xs: '48px', sm: '56px' }, py: { xs: 0.25, sm: 0.5 } }}>
           <Box component={Link} to="/" sx={{ flexGrow: 1, textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
-            <Box sx={{ 
-              '& svg': { 
-                width: { xs: 200, sm: 240, md: 260 }, 
-                height: { xs: 40, sm: 48, md: 52 },
-                maxWidth: '100%'
-              } 
-            }}>
-              <Logo />
-            </Box>
+            <Logo mobile={false} />
           </Box>
           <Typography 
             variant='body1' 
@@ -177,8 +174,9 @@ export const LotteryPicker: React.FC = () => {
         </Toolbar>
       </AppBar>
 
+      <LotteryTicker />
 
-      <Container maxWidth='lg' sx={{ pt: { xs: 8, sm: 10 }, minHeight: '100vh' }}>
+      <Container maxWidth='lg' sx={{ pt: { xs: 12, sm: 14 }, minHeight: '100vh' }}>
         <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
           <Box sx={{ width: '200px', display: { xs: 'none', md: 'block' } }}>
             <AdBanner
